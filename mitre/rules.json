@@ -1,0 +1,29 @@
+[
+  {
+    "rule_id": "MITRE-001",
+    "field": "process.process_name",
+    "match_type": "contains",
+    "pattern": "powershell",
+    "technique_id": "T1059.001",
+    "technique_name": "PowerShell",
+    "reason": "PowerShell was used to execute commands."
+  },
+  {
+    "rule_id": "MITRE-002",
+    "field": "process.command_line",
+    "match_type": "contains",
+    "pattern": "-encodedcommand",
+    "technique_id": "T1027",
+    "technique_name": "Obfuscated Files or Information",
+    "reason": "The PowerShell command used encoded content to hide its instructions."
+  },
+  {
+    "rule_id": "MITRE-003",
+    "field": "enrichment.decoded_command",
+    "match_type": "contains",
+    "pattern": "downloadstring",
+    "technique_id": "T1105",
+    "technique_name": "Ingress Tool Transfer",
+    "reason": "The decoded command attempted to download remote content."
+  }
+]
