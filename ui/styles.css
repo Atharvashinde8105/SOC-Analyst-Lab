@@ -1,0 +1,576 @@
+/* =======================================================
+   SOC AI TRIAGE PLATFORM
+   Premium Dark Theme
+======================================================= */
+
+:root{
+
+--bg:#0B0F17;
+--card:#141A23;
+--border:#2A3441;
+
+--text:#F5F7FA;
+--muted:#9AA4B2;
+
+--blue:#4F8EF7;
+--green:#3FB950;
+--yellow:#D29922;
+--red:#F85149;
+
+--radius:18px;
+
+}
+
+
+/* Background */
+
+.stApp{
+background:var(--bg);
+color:var(--text);
+}
+
+
+/* Sidebar */
+
+section[data-testid="stSidebar"]{
+
+background:#11161F;
+
+border-right:1px solid var(--border);
+
+}
+
+
+/* Headers */
+
+h1,h2,h3,h4{
+
+color:var(--text);
+
+font-weight:700;
+
+letter-spacing:-0.4px;
+
+}
+
+
+/* Paragraph */
+
+p{
+
+color:var(--muted);
+
+}
+
+
+/* Horizontal line */
+
+hr{
+
+border-color:var(--border);
+
+}
+
+
+/* Containers */
+
+div[data-testid="stVerticalBlock"]{
+
+gap:1rem;
+
+}
+/* =======================================================
+   HERO
+======================================================= */
+
+.soc-hero {
+    padding: 52px 12px 48px 12px;
+}
+div[data-testid="stFileUploader"] {
+    margin-top: 10px;
+    margin-bottom: 28px;
+}
+
+.soc-hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #8EA9D4;
+    margin-bottom: 16px;
+}
+
+.soc-hero h1 {
+    margin: 0;
+    font-size: 46px;
+    line-height: 1.05;
+    letter-spacing: -1.4px;
+    color: #F7F9FC;
+}
+
+.soc-hero p {
+    max-width: 760px;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #919BAA;
+}
+
+.soc-hero-status {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.status-pill {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+}
+
+.status-green {
+    color: #78dba9;
+    background: rgba(63, 185, 80, 0.08);
+    border-color: rgba(63, 185, 80, 0.28);
+}
+
+.status-blue {
+    color: #8eb7ff;
+    background: rgba(79, 142, 247, 0.08);
+    border-color: rgba(79, 142, 247, 0.28);
+}
+
+.status-purple {
+    color: #c5a7ff;
+    background: rgba(168, 85, 247, 0.08);
+    border-color: rgba(168, 85, 247, 0.28);
+}
+
+.soc-hero-status span {
+    padding: 7px 12px;
+
+    border: 1px solid #283241;
+    border-radius: 999px;
+
+    background: #111721;
+}
+
+
+/* =======================================================
+   SECTION LABEL
+======================================================= */
+
+.soc-section-label {
+    margin-top: 28px;
+    margin-bottom: 18px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #758195;
+}
+
+
+/* =======================================================
+   DEMO CARDS
+======================================================= */
+
+.demo-card {
+    min-height: 205px;
+    padding: 26px;
+
+    border: 1px solid #293340;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #151b25,
+            #10151d
+        );
+
+    margin-bottom: 12px;
+
+    box-shadow:
+        0 0 0 rgba(0, 0, 0, 0);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.demo-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #52627a;
+
+    box-shadow:
+        0 14px 36px
+        rgba(0, 0, 0, 0.28);
+}
+
+.demo-icon {
+    font-size: 25px;
+    margin-bottom: 24px;
+}
+
+.demo-title {
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #F5F7FA;
+
+    margin-bottom: 10px;
+}
+
+.demo-description {
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: #8994A4;
+}
+
+
+/* =======================================================
+   BUTTONS
+======================================================= */
+
+div.stButton > button {
+    min-height: 44px;
+
+    border-radius: 12px;
+
+    border: 1px solid #303B4A;
+
+    background: #151B24;
+
+    color: #E7EBF0;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+div.stButton > button:hover {
+    background: #1B2430;
+    border-color: #4B5B70;
+
+    transform: translateY(-1px);
+
+    color: #FFFFFF;
+}
+/* =======================================================
+   ALERT PREVIEW
+======================================================= */
+
+.preview-card {
+    min-height: 104px;
+    padding: 18px 20px;
+
+    border: 1px solid #293442;
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #141b25,
+            #10151d
+        );
+
+    box-shadow:
+        0 8px 24px
+        rgba(0, 0, 0, 0.12);
+}
+
+.preview-label {
+    margin-bottom: 10px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+
+    text-transform: uppercase;
+
+    color: #758195;
+}
+
+.preview-value {
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.45;
+
+    color: #f3f6fa;
+}
+/* Primary analysis button */
+
+div.stButton > button[kind="primary"] {
+    min-height: 52px;
+
+    margin-top: 10px;
+
+    border: 1px solid rgba(90, 150, 255, 0.42);
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #22375b,
+            #16253e
+        );
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow:
+        0 8px 28px
+        rgba(40, 90, 170, 0.18);
+}
+
+div.stButton > button[kind="primary"]:hover {
+    border-color: #78a8ff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #29446f,
+            #1c3151
+        );
+
+    box-shadow:
+        0 12px 34px
+        rgba(50, 110, 210, 0.24);
+}
+/* =======================================================
+   INVESTIGATION METRIC CARDS
+======================================================= */
+
+.metric-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 155px;
+    padding: 22px;
+
+    border: 1px solid #293442;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 27, 37, 0.98),
+            rgba(13, 18, 26, 0.98)
+        );
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.metric-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--accent);
+
+    opacity: 0.9;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        color-mix(
+            in srgb,
+            var(--accent) 40%,
+            #293442
+        );
+
+    box-shadow:
+        0 16px 38px
+        rgba(0, 0, 0, 0.25);
+}
+
+.metric-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.metric-icon {
+    font-size: 18px;
+}
+
+.metric-title {
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.5px;
+
+    color: #929dad;
+}
+
+.metric-value {
+    margin-top: 20px;
+
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+
+    color: #f5f7fa;
+}
+
+.metric-subtitle {
+    margin-top: 10px;
+
+    font-size: 12px;
+    line-height: 1.45;
+
+    color: #778395;
+}
+
+.metric-glow {
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    right: -45px;
+    bottom: -55px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    filter: blur(55px);
+
+    opacity: 0.12;
+
+    pointer-events: none;
+}
+/* =======================================================
+   CASE MANAGEMENT INFO CARDS
+======================================================= */
+
+.info-card {
+    position: relative;
+
+    min-height: 92px;
+    padding: 18px 20px;
+
+    border: 1px solid #293442;
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 27, 37, 0.98),
+            rgba(13, 18, 26, 0.98)
+        );
+
+    overflow: hidden;
+}
+
+.info-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--accent);
+}
+
+.info-card-label {
+    margin-bottom: 12px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+
+    text-transform: uppercase;
+
+    color: #788598;
+}
+
+.info-card-value {
+    font-size: 16px;
+    font-weight: 650;
+
+    color: #f3f6fa;
+}
+
+/* =======================================================
+   INVESTIGATION NAVIGATION TABS
+======================================================= */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    border-bottom: 1px solid #263241;
+    padding-bottom: 0;
+}
+
+.stTabs [data-baseweb="tab"] {
+    height: 48px;
+    padding: 0 16px;
+
+    background: transparent;
+    border-radius: 8px 8px 0 0;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #8b98aa;
+
+    transition: all 0.2s ease;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: #e8edf5;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.stTabs [aria-selected="true"] {
+    color: #ffffff !important;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(59, 130, 246, 0.10),
+            rgba(59, 130, 246, 0.02)
+        ) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: #3b82f6 !important;
+    height: 2px !important;
+
+    box-shadow:
+        0 0 8px rgba(59, 130, 246, 0.7),
+        0 0 18px rgba(59, 130, 246, 0.25);
+}
+
+.stTabs [data-baseweb="tab-border"] {
+    background-color: #263241 !important;
+}

@@ -45,6 +45,12 @@ def rule_matches(alert: dict[str, Any], rule: dict[str, Any]) -> bool:
     if match_type == "equals":
         return value_text == pattern
 
+    if match_type == "greater_than":
+        try:
+            return float(value) > float(rule["pattern"])
+        except (TypeError, ValueError):
+            return False
+
     return False
 def map_techniques(
     alert: dict[str, Any],
@@ -129,11 +135,16 @@ def main() -> None:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("alerts/encoded_powershell_mapped.json"),
-        help="Path for the mapped alert output.",
+        default=None,
+        help="Optional path for the mapped alert output.",
     )
 
     args = parser.parse_args()
+    if args.output is None:
+        args.output = (
+            args.alert_file.parent
+            /  f"{args.alert_file.stem}_mapped.json"
+    )
 
     try:
         alert = load_json(args.alert_file)

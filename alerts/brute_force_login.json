@@ -1,0 +1,44 @@
+{
+  "alert_id": "SOC-2026-0002",
+  "alert_title": "Multiple Failed Login Attempts",
+  "alert_source": "Microsoft Defender for Identity",
+  "severity": "High",
+  "timestamp": "2026-08-07T14:10:00Z",
+
+  "user": {
+    "username": "mgarcia",
+    "department": "Finance",
+    "privileged": false
+  },
+
+  "device": {
+    "hostname": "FIN-WS-311",
+    "operating_system": "Windows 11",
+    "internal_ip": "10.20.22.41",
+    "device_risk": "Medium"
+  },
+
+  "authentication_context": {
+    "failed_logins": 87,
+    "successful_logins": 1,
+    "source_ip": "198.51.100.24",
+    "destination_ip": "10.20.22.41",
+    "login_protocol": "RDP",
+    "account_locked": false,
+    "time_window_minutes": 10,
+    "last_successful_login": "2026-08-07T14:09:41Z"
+  },
+
+  "network": {
+    "source_ip": "198.51.100.24",
+    "destination_ip": "10.20.22.41",
+    "destination_port": 3389,
+    "protocol": "TCP"
+  },
+
+  "raw_log": {
+    "event_provider": "Microsoft-Windows-Security-Auditing",
+    "event_id": 4625,
+    "message": "Multiple failed authentication attempts were observed against user mgarcia over RDP."
+  }
+}

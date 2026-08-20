@@ -25,5 +25,42 @@
     "technique_id": "T1105",
     "technique_name": "Ingress Tool Transfer",
     "reason": "The decoded command attempted to download remote content."
-  }
+  },
+  {
+  "rule_id": "MITRE-004",
+  "field": "authentication_context.failed_logins",
+  "match_type": "greater_than",
+  "pattern": 20,
+  "technique_id": "T1110",
+  "technique_name": "Brute Force",
+  "reason": "A high number of failed authentication attempts was observed."
+},
+{
+  "rule_id": "MITRE-005",
+  "field": "authentication_context.login_protocol",
+  "match_type": "equals",
+  "pattern": "RDP",
+  "technique_id": "T1021.001",
+  "technique_name": "Remote Desktop Protocol",
+  "reason": "The authentication activity occurred over Remote Desktop Protocol."
+},
+{
+  "rule_id": "MITRE-006",
+  "field": "email_context.attachment_name",
+  "match_type": "contains",
+  "pattern": ".zip",
+  "technique_id": "T1566.001",
+  "technique_name": "Phishing: Spearphishing Attachment",
+  "reason": "The email contained a suspicious compressed attachment."
+},
+{
+  "rule_id": "MITRE-007",
+  "field": "email_context.embedded_url",
+  "match_type": "contains",
+  "pattern": "http",
+  "technique_id": "T1566.002",
+  "technique_name": "Phishing: Spearphishing Link",
+  "reason": "The email contained an embedded link."
+}
+
 ]

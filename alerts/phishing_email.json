@@ -1,0 +1,41 @@
+{
+  "alert_id": "SOC-2026-0003",
+  "alert_title": "Suspicious Phishing Email with Malicious Attachment",
+  "alert_source": "Microsoft Defender for Office 365",
+  "severity": "High",
+  "timestamp": "2026-08-07T19:25:00Z",
+
+  "user": {
+    "username": "klee",
+    "department": "Finance"
+  },
+
+  "device": {
+    "hostname": "MAIL-GW-01",
+    "operating_system": "Microsoft 365",
+    "internal_ip": "10.20.5.10",
+    "device_risk": "Medium"
+  },
+
+  "email_context": {
+    "sender": "billing@secure-invoice-example.com",
+    "recipient": "klee@company.example",
+    "subject": "Urgent Invoice Payment Required",
+    "sender_domain": "secure-invoice-example.com",
+    "reply_to": "accounts@secure-invoice-example.com",
+    "spf_result": "fail",
+    "dkim_result": "fail",
+    "dmarc_result": "fail",
+    "attachment_name": "Invoice_2026.zip",
+    "attachment_type": "zip",
+    "embedded_url": "http://phish-example.test/login",
+    "user_clicked_link": true,
+    "attachment_opened": true
+  },
+
+  "network": {
+    "destination_ip": "198.51.100.88",
+    "destination_port": 80,
+    "url": "http://phish-example.test/login"
+  }
+}

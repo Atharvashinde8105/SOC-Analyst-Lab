@@ -1,0 +1,28 @@
+{
+  "detection_id": "CS-DET-2026-2002",
+  "detection_name": "Repeated RDP Authentication Failures",
+  "alert_source": "CrowdStrike Falcon",
+  "event_timestamp": "2026-08-07T18:55:00Z",
+  "severity_name": "High",
+
+  "user_name": "rpatel",
+  "department": "Finance",
+
+  "device_name": "FIN-WS-410",
+  "platform_name": "Windows 11",
+  "local_ip": "10.20.30.41",
+  "device_risk": "Medium",
+
+  "authentication_context": {
+    "failed_logins": 64,
+    "successful_logins": 1,
+    "source_ip": "198.51.100.77",
+    "destination_ip": "10.20.30.41",
+    "login_protocol": "RDP",
+    "account_locked": false,
+    "time_window_minutes": 8
+  },
+
+  "remote_ip": "198.51.100.77",
+  "remote_port": 3389
+}

