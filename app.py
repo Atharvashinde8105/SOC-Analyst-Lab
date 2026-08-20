@@ -221,8 +221,14 @@ def run_dashboard_pipeline(
             output_directory=Path(
                 "reports/dashboard_output"
             ),
-            provider="ollama",
-            model="qwen3:8b",
+            provider=os.getenv(
+    "AI_PROVIDER",
+    "ollama",
+),
+model=os.getenv(
+    "AI_MODEL",
+    "qwen3:8b",
+),
             progress_callback=dashboard_progress,
         )
 

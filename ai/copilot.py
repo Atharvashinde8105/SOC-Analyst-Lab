@@ -1,9 +1,10 @@
 import json
+import os
 from pathlib import Path
 from typing import Any, Optional
 
 import ollama
-
+from openai import OpenAI
 
 COPILOT_SYSTEM_PROMPT = """
 You are a SOC investigation copilot.
@@ -103,12 +104,12 @@ def build_copilot_context(
 def ask_copilot(
     alert: dict[str, Any],
     question: str,
-    model: str = "qwen3:8b",
+    model: Optional[str] = None,
     conversation_history: Optional[
         list[dict[str, str]]
     ] = None,
 ) -> str:
-    """Ask the local SOC Copilot a question about the investigation."""
+    """Ask the SOC Copilot about the current investigation."""
 
     evidence = build_copilot_context(alert)
 
@@ -138,12 +139,58 @@ def ask_copilot(
         }
     )
 
-    response = ollama.chat(
-        model=model,
-        messages=messages,
+    provider = os.getenv(
+        "AI_PROVIDER",
+        "ollama",
+    ).lower()
+
+    selected_model = (
+        model
+        or os.getenv("AI_MODEL")
+        or (
+            "qwen3:8b"
+            if provider == "ollama"
+            else "gpt-5-mini"
+        )
     )
 
-    return response["message"]["content"]
+    if provider == "ollama":
+        response = ollama.chat(
+            model=selected_model,
+            messages=messages,
+        )
+
+        return response[
+            "message"
+        ][
+            "content"
+        ]
+
+    if provider == "openai":
+        api_key = os.getenv(
+            "OPENAI_API_KEY"
+        )
+
+        if not api_key:
+            raise ValueError(
+                "OPENAI_API_KEY is required "
+                "when AI_PROVIDER=openai."
+            )
+
+        client = OpenAI(
+            api_key=api_key
+        )
+
+        response = client.responses.create(
+            model=selected_model,
+            input=messages,
+        )
+
+        return response.output_text
+
+    raise ValueError(
+        f"Unsupported AI provider: {provider}"
+    )
 
 
 def main() -> None:
