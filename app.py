@@ -29,6 +29,11 @@ st.set_page_config(
 
 load_theme()
 
+MAX_ANALYSES_PER_SESSION = 5
+
+if "analysis_count" not in st.session_state:
+    st.session_state["analysis_count"] = 0
+
 
 
 
@@ -433,17 +438,42 @@ analyze_clicked = st.button(
     width="stretch",
 )
 
+remaining_runs = (
+    MAX_ANALYSES_PER_SESSION
+    - st.session_state["analysis_count"]
+)
+
+st.caption(
+    f"Demo analyses remaining this session: "
+    f"{remaining_runs}/{MAX_ANALYSES_PER_SESSION}"
+)
+
 if analyze_clicked:
+    if (
+        st.session_state["analysis_count"]
+        >= MAX_ANALYSES_PER_SESSION
+    ):
+        st.error(
+            "Demo analysis limit reached for this browser session."
+        )
+        st.stop()
+
     try:
         st.session_state["analysis_result"] = run_dashboard_pipeline(
             alert_preview
         )
+
+        st.session_state["analysis_count"] += 1
+
         st.session_state["analysis_alert_id"] = alert_preview.get(
             "alert_id",
             "Unknown",
         )
+
     except Exception as error:
-        st.error(f"Pipeline failed: {error}")
+        st.error(
+            f"Pipeline failed: {error}"
+        )
         st.stop()
 
 result = st.session_state.get("analysis_result")
